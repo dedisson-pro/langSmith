@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>LangSmith - Guide Complet</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+
+        header {
+            background: #1e293b;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #38bdf8;
+        }
+
+        section {
+            padding: 30px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h2, h3 {
+            color: #38bdf8;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        pre {
+            background: #020617;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            color: #22c55e;
+            white-space: pre-wrap;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table, th, td {
+            border: 1px solid #334155;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #020617;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>LangSmith</h1>
+    <p>Guide complet pour maîtriser l'observabilité des agents IA</p>
+</header>
+
+<section>
+
+<h2>1. Définition : Qu'est-ce que LangSmith ?</h2>
+<div class="card">
+<p>LangSmith est une plateforme d'ingénierie d'agents IA développée par l'équipe de LangChain. Elle est conçue pour déboguer, tester, évaluer et monitorer les applications construites avec de grands modèles de langage (LLM) .</p>
+<p>Pour faire simple : si votre application IA est une voiture, LangChain en est le moteur, LangGraph la direction assistée, et LangSmith le tableau de bord avec tous les voyants et indicateurs de performance. LangSmith vous montre ce qui se passe réellement sous le capot .</p>
+<p>💡 Caractéristique clé : LangSmith fonctionne avec n'importe quel framework (LangChain, LangGraph, AutoGen, CrewAI, OpenAI Agents) ou même sans framework du tout. Il n'est pas lié à LangChain .</p>
+</div>
+
+<h3>Les 4 piliers de LangSmith</h3>
+<table>
+<tr><th>Fonctionnalité</th><th>À quoi ça sert ?</th></tr>
+<tr><td>🔍 Observabilité / Tracing</td><td>Visualiser chaque étape de l'exécution de l'agent : prompts, appels LLM, outils utilisés, temps de réponse</td></tr>
+<tr><td>🧪 Tests & Évaluations</td><td>Tester automatiquement l'application sur des datasets et mesurer sa performance</td></tr>
+<tr><td>✏️ Prompt Engineering</td><td>Tester et comparer différentes versions de prompts dans un environnement interactif</td></tr>
+<tr><td>📊 Monitoring</td><td>Surveiller l'application en production : latence, coûts, taux d'erreur</td></tr>
+</table>
+
+<h2>2. Importance : Pourquoi LangSmith est essentiel ?</h2>
+<div class="card">
+<p>Le problème fondamental des LLM : Les applications LLM sont non-déterministes : à la même question, le modèle peut donner des réponses différentes.</p>
+<p>Ce que LangSmith résout :</p>
+<ul>
+<li>Débogage</li>
+<li>Tests reproductibles</li>
+<li>Optimisation des coûts</li>
+<li>Détection précoce des régressions</li>
+<li>Collaboration d'équipe</li>
+</ul>
+</div>
+
+<h3>Cas d'usage concrets</h3>
+<div class="card">
+<p>Factory (entreprise d'automatisation SDLC) a intégré LangSmith avec AWS CloudWatch, doublant sa vitesse d'itération et réduisant de 20% son temps de merge .</p>
+<p>Recherche académique : Des chercheurs ont utilisé LangSmith pour aider des non-anglophones à rédiger des articles scientifiques, améliorant significativement la qualité des révisions .</p>
+</div>
+
+<h2>3. Types de projets utilisant LangSmith</h2>
+<div class="card">
+<h3>🔬 Phase de Prototypage</h3>
+<p>Chatbots simples, RAG, traducteurs / résumeurs</p>
+</div>
+
+<div class="card">
+<h3>🤖 Agents complexes</h3>
+<p>Agents avec outils, systèmes multi-agents, workflows avec conditions</p>
+</div>
+
+<div class="card">
+<h3>🏭 Production</h3>
+<p>Monitoring en continu, évaluation en ligne, feedback utilisateur</p>
+</div>
+
+<h2>4. Roadmap débutant</h2>
+
+<div class="card">
+<h3>Étape 1 : Configuration</h3>
+<pre># 1. Créez un compte sur https://smith.langchain.com
+# 2. Générez une API Key
+pip install langsmith langchain openai
+
+export LANGCHAIN_TRACING_V2=true
+export LANGCHAIN_API_KEY=votre_clé_api
+export LANGCHAIN_PROJECT=mon_projet</pre>
+</div>
+
+<div class="card">
+<h3>Étape 2 : Tracing automatique</h3>
+<pre>import os
+from langchain.chat_models import ChatOpenAI
+from langchain.prompts import PromptTemplate
+from langchain.chains import LLMChain
+
+os.environ["LANGCHAIN_TRACING_V2"] = "true"
+os.environ["LANGCHAIN_API_KEY"] = "ls__votre_clé"
+
+llm = ChatOpenAI(model="gpt-3.5-turbo")
+prompt = PromptTemplate.from_template("Traduis en anglais : {texte}")
+chain = LLMChain(llm=llm, prompt=prompt)
+
+resultat = chain.run({"texte": "Bonjour le monde"})
+print(resultat)</pre>
+</div>
+
+<div class="card">
+<h3>Étape 3 : Tracing manuel</h3>
+<pre>from langsmith.run_helpers import traceable
+
+@traceable(run_type="llm")
+def ma_fonction_personnalisee(question: str):
+    return reponse</pre>
+</div>
+
+<div class="card">
+<h3>Étape 4 : Dataset</h3>
+<pre>from langsmith import Client
+
+client = Client()
+
+dataset = client.create_dataset(
+    dataset_name="questions_frequentes",
+    description="Questions courantes des utilisateurs"
+)</pre>
+</div>
+
+<div class="card">
+<h3>Étape 5 : Évaluation</h3>
+<pre>def verifier_exactitude(run, example):
+    reponse_obtenue = run.outputs.get("text", "")
+    reponse_attendue = example.outputs.get("reponse", "")
+    return {"score": 1 if reponse_obtenue == reponse_attendue else 0}</pre>
+</div>
+
+<h3>Parcours recommandé</h3>
+<pre>Semaine 1-2 : Tracing de base
+Semaine 3-4 : Tests et évaluations
+Semaine 5-6 : Optimisation avancée</pre>
+
+<h2>5. Différence entre LangChain, LangGraph et LangSmith</h2>
+<table>
+<tr><th>Aspect</th><th>LangChain</th><th>LangGraph</th><th>LangSmith</th></tr>
+<tr><td>Nature</td><td>Framework de construction</td><td>Extension graphe</td><td>Plateforme d'observabilité</td></tr>
+<tr><td>Objectif</td><td>Construire des workflows LLM</td><td>Créer des agents</td><td>Déboguer, tester, monitorer</td></tr>
+<tr><td>Structure</td><td>Linéaire</td><td>Graphe</td><td>Dashboard</td></tr>
+<tr><td>Licence</td><td>Open Source</td><td>Open Source</td><td>Freemium</td></tr>
+</table>
+
+<h2>6. Avantages et limites</h2>
+<div class="card">
+<h3>Avantages</h3>
+<ul>
+<li>Plateforme unifiée</li>
+<li>Framework-agnostique</li>
+<li>Scalabilité enterprise</li>
+</ul>
+
+<h3>Défis</h3>
+<ul>
+<li>Courbe d'apprentissage</li>
+<li>Coût</li>
+<li>Légère latence</li>
+</ul>
+</div>
+
+<h2>Conclusion</h2>
+<div class="card">
+<p>LangSmith est devenu l'outil standard pour fiabiliser les applications LLM en production.</p>
+<p>Stack : LangChain + LangGraph + LangSmith</p>
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 - Guide LangSmith | Créé par Dedisson</p>
+</footer>
+
+</body>
+</html>
